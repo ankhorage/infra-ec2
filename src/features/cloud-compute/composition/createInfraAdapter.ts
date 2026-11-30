@@ -13,9 +13,7 @@ import {
 } from '../application/awsEc2Compute.js';
 
 /*** Create the canonical AWS EC2 compute adapter with an injectable provider boundary. @readme */
-export function createInfraAdapter(
-  options: AwsEc2AdapterOptions = {},
-): InfraComputeAdapter<'aws-ec2'> {
+export function createInfraAdapter(options: AwsEc2AdapterOptions = {}): InfraComputeAdapter<'ec2'> {
   const api = options.api ?? createAwsSdkEc2Api();
   return {
     descriptor: infraAdapterDescriptor,

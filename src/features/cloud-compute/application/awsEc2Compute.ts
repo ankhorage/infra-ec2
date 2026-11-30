@@ -166,7 +166,7 @@ export async function statusAwsEc2ComputeAsync(
 export async function destroyAwsEc2ComputeAsync(
   api: AwsEc2Api,
   context: InfraExecutionContext,
-  request: Parameters<InfraComputeAdapter<'aws-ec2'>['destroyAsync']>[1],
+  request: Parameters<InfraComputeAdapter<'ec2'>['destroyAsync']>[1],
 ): Promise<InfraResult<InfraReconcileResult>> {
   if (
     request.projectId !== context.projectId ||
@@ -201,14 +201,12 @@ export async function destroyAwsEc2ComputeAsync(
   };
 }
 
-function getSelection(
-  context: InfraExecutionContext,
-): InfraResult<InfraComputeSelection<'aws-ec2'>> {
+function getSelection(context: InfraExecutionContext): InfraResult<InfraComputeSelection<'ec2'>> {
   const selection = context.desired.deployment.compute;
-  if (selection.provider !== 'aws-ec2')
+  if (selection.provider !== 'ec2')
     return failure(
       'aws-ec2-selection-invalid',
-      'AWS EC2 adapter requires the canonical aws-ec2 compute selection.',
+      'AWS EC2 adapter requires the canonical ec2 compute selection.',
     );
   return { ok: true, value: selection, diagnostics: [] };
 }
@@ -224,9 +222,9 @@ function resource(context: InfraExecutionContext) {
     dependsOn: [],
   };
 }
-const configurationHash = (selection: InfraComputeSelection<'aws-ec2'>): string =>
+const configurationHash = (selection: InfraComputeSelection<'ec2'>): string =>
   createHash('sha256').update(JSON.stringify(selection)).digest('hex').slice(0, 32);
-function validateTags(selection: InfraComputeSelection<'aws-ec2'>): InfraResult<null> {
+function validateTags(selection: InfraComputeSelection<'ec2'>): InfraResult<null> {
   const reserved = new Set(
     'ankhorage:project-id,ankhorage:environment,ankhorage:account-id,ankhorage:region,ankhorage:adapter,ankhorage:configuration-hash'.split(
       ',',
@@ -237,7 +235,7 @@ function validateTags(selection: InfraComputeSelection<'aws-ec2'>): InfraResult<
     : { ok: true, value: null, diagnostics: [] };
 }
 /*** Require the externally supplied SSH identity to be a pinned SHA-256 fingerprint, never scan output. */
-function validateSshIdentity(selection: InfraComputeSelection<'aws-ec2'>): InfraResult<null> {
+function validateSshIdentity(selection: InfraComputeSelection<'ec2'>): InfraResult<null> {
   return /^SHA256:[A-Za-z0-9+/]+$/u.test(selection.ssh.hostKeyFingerprint)
     ? { ok: true, value: null, diagnostics: [] }
     : failure(
@@ -261,7 +259,7 @@ function snapshot(
       diagnostics: [],
     };
   const selection = context.desired.deployment.compute;
-  if (selection.provider !== 'aws-ec2')
+  if (selection.provider !== 'ec2')
     return failure('aws-ec2-selection-invalid', 'AWS EC2 selection is unavailable.');
   const sshIdentity = validateSshIdentity(selection);
   if (!sshIdentity.ok) return sshIdentity;

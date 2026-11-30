@@ -31,7 +31,7 @@ export function createAwsSdkEc2Api(): AwsEc2Api {
 class AwsSdkEc2Api implements AwsEc2Api {
   async validateAsync(
     execution: AwsEc2ExecutionContext,
-    selection: InfraComputeSelection<'aws-ec2'>,
+    selection: InfraComputeSelection<'ec2'>,
     signal?: AbortSignal,
   ): Promise<InfraResult<null>> {
     try {

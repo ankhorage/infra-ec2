@@ -9,7 +9,7 @@ const context = {
   desired: {
     deployment: {
       compute: {
-        provider: 'aws-ec2',
+        provider: 'ec2',
         region: 'eu-central-1',
         credentials: { source: 'control-plane', name: 'AWS_EC2' },
         instanceType: 't3.large',
@@ -64,6 +64,7 @@ const api: AwsEc2Api = {
 test('projects the canonical descriptor and creates an owned instance plan', async () => {
   const adapter = createInfraAdapter({ api });
   expect(adapter.descriptor).toEqual(infraAdapterDescriptor);
+  expect(adapter.descriptor).toMatchObject({ id: 'ec2', package: '@ankhorage/infra-ec2' });
   const plan = await adapter.planAsync(context, context.desired.deployment.compute);
   expect(plan.ok).toBe(true);
   if (plan.ok) expect(plan.value[0]?.operation).toBe('create');

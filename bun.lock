@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "infra-aws-ec2",
+      "name": "infra-ec2",
       "dependencies": {
         "@ankhorage/contracts": "^26.19.0",
         "@aws-sdk/client-ec2": "^3.1178.0",

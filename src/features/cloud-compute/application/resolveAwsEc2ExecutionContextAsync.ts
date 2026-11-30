@@ -9,7 +9,7 @@ import type { AwsEc2ExecutionContext } from '../../../types/awsEc2.js';
 /*** Resolve explicit AWS credentials and their trusted account binding from the Infra credential port. */
 export async function resolveAwsEc2ExecutionContextAsync(
   context: InfraExecutionContext,
-  selection: InfraComputeSelection<'aws-ec2'>,
+  selection: InfraComputeSelection<'ec2'>,
 ): Promise<InfraResult<AwsEc2ExecutionContext>> {
   if (selection.credentials === undefined)
     return failure(
