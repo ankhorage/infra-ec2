@@ -257,7 +257,7 @@
             </section>
             <section>
               <h3>src/features/cloud-compute/composition/createInfraAdapter.ts</h3>
-              <article class="item" id="symbol-createinfraadapter" data-search="createInfraAdapter  function src/features/cloud-compute/composition/createInfraAdapter.ts Create the canonical AWS EC2 compute adapter with an injectable provider boundary. @readme AwsEc2AdapterOptions (options?: AwsEc2AdapterOptions) =&gt; InfraComputeAdapter&lt;&quot;aws-ec2&quot;&gt;">
+              <article class="item" id="symbol-createinfraadapter" data-search="createInfraAdapter  function src/features/cloud-compute/composition/createInfraAdapter.ts Create the canonical AWS EC2 compute adapter with an injectable provider boundary. @readme AwsEc2AdapterOptions (options?: AwsEc2AdapterOptions) =&gt; InfraComputeAdapter&lt;&quot;ec2&quot;&gt;">
     <h4>createInfraAdapter</h4>
     
     <p class="muted">function • <code>src/features/cloud-compute/composition/createInfraAdapter.ts:16:1</code></p>
@@ -267,7 +267,7 @@
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AwsEc2AdapterOptions</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(options?: AwsEc2AdapterOptions) =&gt; InfraComputeAdapter&lt;&quot;aws-ec2&quot;&gt;</pre>
+        <pre>(options?: AwsEc2AdapterOptions) =&gt; InfraComputeAdapter&lt;&quot;ec2&quot;&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -279,7 +279,7 @@
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>InfraComputeAdapter&lt;&quot;aws-ec2&quot;&gt;</code></p>
+        <p><strong>Returns:</strong> <code>InfraComputeAdapter&lt;&quot;ec2&quot;&gt;</code></p>
       </div>
     
   </article>
@@ -346,7 +346,7 @@
           </tr><tr>
             <td><code>validateAsync</code></td>
             <td>method</td>
-            <td><code>(execution: AwsEc2ExecutionContext, selection: InfraComputeSelection&lt;&quot;aws-ec2&quot;&gt;, signal?: AbortSignal) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td><code>(execution: AwsEc2ExecutionContext, selection: InfraComputeSelection&lt;&quot;ec2&quot;&gt;, signal?: AbortSignal) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
@@ -391,7 +391,7 @@
           </tr><tr>
             <td><code>selection</code></td>
             <td>property</td>
-            <td><code>{ readonly provider: &quot;aws-ec2&quot;; } &amp; { readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: &quot;x86_64&quot; | &quot;arm64&quot;; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: import(&quot;@ankhorage/contracts/infra&quot;).InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: import(&quot;@ankhorage/contracts/infra&quot;).InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: &quot;gp3&quot; | &quot;gp2&quot; | &quot;io1&quot; | &quot;io2&quot;; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly&lt;Record&lt;string, string&gt;&gt;; }</code></td>
+            <td><code>{ readonly provider: &quot;ec2&quot;; } &amp; { readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: &quot;x86_64&quot; | &quot;arm64&quot;; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: import(&quot;@ankhorage/contracts/infra&quot;).InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: import(&quot;@ankhorage/contracts/infra&quot;).InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: &quot;gp3&quot; | &quot;gp2&quot; | &quot;io1&quot; | &quot;io2&quot;; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly&lt;Record&lt;string, string&gt;&gt;; }</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -482,70 +482,70 @@
     <h3>Architecture overview</h3>
     <p class="muted"><code>diagrams/architecture-overview.mmd</code></p>
     <div class="mermaid">graph TD
-  package__ankhorage_infra_aws_ec2[&quot;Ankhorage AWS EC2 Infrastructure&quot;]
+  package__ankhorage_infra_ec2[&quot;Ankhorage AWS EC2 Infrastructure&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
-  package__ankhorage_infra_aws_ec2 --&gt; entrypoint_src_index_ts
+  package__ankhorage_infra_ec2 --&gt; entrypoint_src_index_ts
   module_examples_basic_usage_index_ts[&quot;examples/basic-usage/index.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_examples_basic_usage_index_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_examples_basic_usage_index_ts
   module_examples_basic_usage_index_ts --&gt; module_src_index_ts
   module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_constants_infra_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_constants_infra_ts
   module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts[&quot;src/features/cloud-compute/adapters/outbound/createAwsSdkEc2Api.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts
   module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts --&gt; module_src_types_awsEc2_ts
   module_src_features_cloud_compute_application_awsEc2Compute_ts[&quot;src/features/cloud-compute/application/awsEc2Compute.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_features_cloud_compute_application_awsEc2Compute_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_features_cloud_compute_application_awsEc2Compute_ts
   module_src_features_cloud_compute_application_awsEc2Compute_ts --&gt; module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts
   module_src_features_cloud_compute_application_awsEc2Compute_ts --&gt; module_src_types_awsEc2_ts
   module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts[&quot;src/features/cloud-compute/application/resolveAwsEc2ExecutionContextAsync.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts
   module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts --&gt; module_src_types_awsEc2_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts[&quot;src/features/cloud-compute/composition/createInfraAdapter.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_features_cloud_compute_composition_createInfraAdapter_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_features_cloud_compute_composition_createInfraAdapter_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts --&gt; module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts --&gt; module_src_features_cloud_compute_application_awsEc2Compute_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts --&gt; module_src_types_awsEc2_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_infraAdapter_test_ts[&quot;src/infraAdapter.test.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_infraAdapter_test_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_infraAdapter_test_ts
   module_src_infraAdapter_test_ts --&gt; module_src_index_ts
   module_src_types_awsEc2_ts[&quot;src/types/awsEc2.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_types_awsEc2_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_types_awsEc2_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph TD
-  package__ankhorage_infra_aws_ec2[&quot;Ankhorage AWS EC2 Infrastructure&quot;]
+  package__ankhorage_infra_ec2[&quot;Ankhorage AWS EC2 Infrastructure&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
-  package__ankhorage_infra_aws_ec2 --&gt; entrypoint_src_index_ts
+  package__ankhorage_infra_ec2 --&gt; entrypoint_src_index_ts
   module_examples_basic_usage_index_ts[&quot;examples/basic-usage/index.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_examples_basic_usage_index_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_examples_basic_usage_index_ts
   module_examples_basic_usage_index_ts --&gt; module_src_index_ts
   module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_constants_infra_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_constants_infra_ts
   module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts[&quot;src/features/cloud-compute/adapters/outbound/createAwsSdkEc2Api.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts
   module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts --&gt; module_src_types_awsEc2_ts
   module_src_features_cloud_compute_application_awsEc2Compute_ts[&quot;src/features/cloud-compute/application/awsEc2Compute.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_features_cloud_compute_application_awsEc2Compute_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_features_cloud_compute_application_awsEc2Compute_ts
   module_src_features_cloud_compute_application_awsEc2Compute_ts --&gt; module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts
   module_src_features_cloud_compute_application_awsEc2Compute_ts --&gt; module_src_types_awsEc2_ts
   module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts[&quot;src/features/cloud-compute/application/resolveAwsEc2ExecutionContextAsync.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts
   module_src_features_cloud_compute_application_resolveAwsEc2ExecutionContextAsync_ts --&gt; module_src_types_awsEc2_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts[&quot;src/features/cloud-compute/composition/createInfraAdapter.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_features_cloud_compute_composition_createInfraAdapter_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_features_cloud_compute_composition_createInfraAdapter_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts --&gt; module_src_features_cloud_compute_adapters_outbound_createAwsSdkEc2Api_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts --&gt; module_src_features_cloud_compute_application_awsEc2Compute_ts
   module_src_features_cloud_compute_composition_createInfraAdapter_ts --&gt; module_src_types_awsEc2_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_infraAdapter_test_ts[&quot;src/infraAdapter.test.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_infraAdapter_test_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_infraAdapter_test_ts
   module_src_infraAdapter_test_ts --&gt; module_src_index_ts
   module_src_types_awsEc2_ts[&quot;src/types/awsEc2.ts&quot;]
-  package__ankhorage_infra_aws_ec2 -.-&gt; module_src_types_awsEc2_ts
+  package__ankhorage_infra_ec2 -.-&gt; module_src_types_awsEc2_ts
 </pre>
     </details>
   </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
@@ -782,31 +782,31 @@
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="identity src/features/cloud-compute/application/awsEc2Compute.ts ">
     <h3>identity</h3>
-    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:215:7</code></p>
+    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:213:7</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resource src/features/cloud-compute/application/awsEc2Compute.ts ">
     <h3>resource</h3>
-    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:219:1</code></p>
+    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:217:1</code></p>
     <p class="empty">No description available.</p>
-</article><article class="item" data-search="configurationHash src/features/cloud-compute/application/awsEc2Compute.ts ">
+</article><article class="item" data-search="configurationHash src/features/cloud-compute/application/awsEc2Compute.ts Preserve the persisted EC2 configuration fingerprint across the provider-ID rename.">
     <h3>configurationHash</h3>
-    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:227:7</code></p>
-    <p class="empty">No description available.</p>
+    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:226:7</code></p>
+    <p>Preserve the persisted EC2 configuration fingerprint across the provider-ID rename.</p>
 </article><article class="item" data-search="validateTags src/features/cloud-compute/application/awsEc2Compute.ts ">
     <h3>validateTags</h3>
-    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:229:1</code></p>
+    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:231:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="validateSshIdentity src/features/cloud-compute/application/awsEc2Compute.ts Require the externally supplied SSH identity to be a pinned SHA-256 fingerprint, never scan output.">
     <h3>validateSshIdentity</h3>
-    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:240:1</code></p>
+    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:242:1</code></p>
     <p>Require the externally supplied SSH identity to be a pinned SHA-256 fingerprint, never scan output.</p>
 </article><article class="item" data-search="snapshot src/features/cloud-compute/application/awsEc2Compute.ts ">
     <h3>snapshot</h3>
-    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:248:1</code></p>
+    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:250:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="failure src/features/cloud-compute/application/awsEc2Compute.ts ">
     <h3>failure</h3>
-    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:297:7</code></p>
+    <p class="muted"><code>src/features/cloud-compute/application/awsEc2Compute.ts:299:7</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

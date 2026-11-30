@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+### Minor Changes
+
+- 0979617: Normalize the EC2 adapter package and Infra provider identity.
+
 ## 0.2.0
 
 ### Minor Changes

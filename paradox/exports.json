@@ -86,7 +86,7 @@
       {
         "name": "validateAsync",
         "kind": "method",
-        "type": "(execution: AwsEc2ExecutionContext, selection: InfraComputeSelection<\"aws-ec2\">, signal?: AbortSignal) => Promise<InfraResult<null>>",
+        "type": "(execution: AwsEc2ExecutionContext, selection: InfraComputeSelection<\"ec2\">, signal?: AbortSignal) => Promise<InfraResult<null>>",
         "required": true,
         "description": null
       },
@@ -146,7 +146,7 @@
       {
         "name": "selection",
         "kind": "property",
-        "type": "{ readonly provider: \"aws-ec2\"; } & { readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: \"x86_64\" | \"arm64\"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: import(\"@ankhorage/contracts/infra\").InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: import(\"@ankhorage/contracts/infra\").InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }",
+        "type": "{ readonly provider: \"ec2\"; } & { readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: \"x86_64\" | \"arm64\"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: import(\"@ankhorage/contracts/infra\").InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: import(\"@ankhorage/contracts/infra\").InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }",
         "required": true,
         "description": null
       }
@@ -301,7 +301,7 @@
     ],
     "signatures": [
       {
-        "label": "(options?: AwsEc2AdapterOptions) => InfraComputeAdapter<\"aws-ec2\">",
+        "label": "(options?: AwsEc2AdapterOptions) => InfraComputeAdapter<\"ec2\">",
         "parameters": [
           {
             "name": "options",
@@ -310,7 +310,7 @@
             "description": null
           }
         ],
-        "returnType": "InfraComputeAdapter<\"aws-ec2\">",
+        "returnType": "InfraComputeAdapter<\"ec2\">",
         "returnDescription": null
       }
     ],

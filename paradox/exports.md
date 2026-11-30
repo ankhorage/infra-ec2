@@ -26,7 +26,7 @@ Source: `src/types/awsEc2.ts:25:1`
 | inspectAsync | method | `(execution: AwsEc2ExecutionContext, identity: AwsEc2Identity, signal?: AbortSignal) => Promise<InfraResult<readonly AwsEc2Instance[]>>` | yes |  |
 | startAsync | method | `(execution: AwsEc2ExecutionContext, instanceId: string, signal?: AbortSignal) => Promise<InfraResult<null>>` | yes |  |
 | terminateAsync | method | `(execution: AwsEc2ExecutionContext, instanceId: string, signal?: AbortSignal) => Promise<InfraResult<null>>` | yes |  |
-| validateAsync | method | `(execution: AwsEc2ExecutionContext, selection: InfraComputeSelection<"aws-ec2">, signal?: AbortSignal) => Promise<InfraResult<null>>` | yes |  |
+| validateAsync | method | `(execution: AwsEc2ExecutionContext, selection: InfraComputeSelection<"ec2">, signal?: AbortSignal) => Promise<InfraResult<null>>` | yes |  |
 | waitUntilReadyAsync | method | `(execution: AwsEc2ExecutionContext, instanceId: string, signal?: AbortSignal) => Promise<InfraResult<AwsEc2Instance>>` | yes |  |
 
 ## AwsEc2CreateInput
@@ -42,7 +42,7 @@ Source: `src/types/awsEc2.ts:58:1`
 | configurationHash | property | `string` | yes |  |
 | execution | property | `AwsEc2ExecutionContext` | yes |  |
 | identity | property | `AwsEc2Identity` | yes |  |
-| selection | property | `{ readonly provider: "aws-ec2"; } & { readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: "x86_64" \| "arm64"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: import("@ankhorage/contracts/infra").InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: import("@ankhorage/contracts/infra").InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: "gp3" \| "gp2" \| "io1" \| "io2"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }` | yes |  |
+| selection | property | `{ readonly provider: "ec2"; } & { readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: "x86_64" \| "arm64"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: import("@ankhorage/contracts/infra").InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: import("@ankhorage/contracts/infra").InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: "gp3" \| "gp2" \| "io1" \| "io2"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }` | yes |  |
 
 ## AwsEc2Identity
 
@@ -96,9 +96,9 @@ Create the canonical AWS EC2 compute adapter with an injectable provider boundar
 
 ### Signatures
 
-- `(options?: AwsEc2AdapterOptions) => InfraComputeAdapter<"aws-ec2">`
+- `(options?: AwsEc2AdapterOptions) => InfraComputeAdapter<"ec2">`
   - options: `AwsEc2AdapterOptions` (optional)
-  - returns: `InfraComputeAdapter<"aws-ec2">`
+  - returns: `InfraComputeAdapter<"ec2">`
 
 ## infraAdapterDescriptor
 

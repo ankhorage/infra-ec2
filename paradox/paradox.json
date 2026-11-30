@@ -1,6 +1,6 @@
 {
   "packageName": "Ankhorage AWS EC2 Infrastructure",
-  "packageId": "@ankhorage/infra-aws-ec2",
+  "packageId": "@ankhorage/infra-ec2",
   "description": "Provides a secure, provider-neutral AWS EC2 compute adapter backed by the modular AWS SDK v3 client.",
   "purpose": "Translate provider-neutral compute lifecycle intent into explicit, ownership-verified AWS EC2 operations without leaking credentials into portable state.",
   "productDocumentation": null,
@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.2.0",
+      "value": "v0.3.0",
       "color": "cb3837"
     },
     {
@@ -65,7 +65,7 @@
     }
   ],
   "usage": {
-    "packageName": "@ankhorage/infra-aws-ec2",
+    "packageName": "@ankhorage/infra-ec2",
     "command": null
   },
   "usageEntries": [],
@@ -266,7 +266,7 @@
         {
           "name": "validateAsync",
           "kind": "method",
-          "type": "(execution: AwsEc2ExecutionContext, selection: InfraComputeSelection<\"aws-ec2\">, signal?: AbortSignal) => Promise<InfraResult<null>>",
+          "type": "(execution: AwsEc2ExecutionContext, selection: InfraComputeSelection<\"ec2\">, signal?: AbortSignal) => Promise<InfraResult<null>>",
           "required": true,
           "description": null
         },
@@ -326,7 +326,7 @@
         {
           "name": "selection",
           "kind": "property",
-          "type": "{ readonly provider: \"aws-ec2\"; } & { readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: \"x86_64\" | \"arm64\"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: import(\"@ankhorage/contracts/infra\").InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: import(\"@ankhorage/contracts/infra\").InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }",
+          "type": "{ readonly provider: \"ec2\"; } & { readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: \"x86_64\" | \"arm64\"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: import(\"@ankhorage/contracts/infra\").InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: import(\"@ankhorage/contracts/infra\").InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }",
           "required": true,
           "description": null
         }
@@ -481,7 +481,7 @@
       ],
       "signatures": [
         {
-          "label": "(options?: AwsEc2AdapterOptions) => InfraComputeAdapter<\"aws-ec2\">",
+          "label": "(options?: AwsEc2AdapterOptions) => InfraComputeAdapter<\"ec2\">",
           "parameters": [
             {
               "name": "options",
@@ -490,7 +490,7 @@
               "description": null
             }
           ],
-          "returnType": "InfraComputeAdapter<\"aws-ec2\">",
+          "returnType": "InfraComputeAdapter<\"ec2\">",
           "returnDescription": null
         }
       ],
@@ -738,7 +738,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/cloud-compute/application/awsEc2Compute.ts",
-        "line": 215,
+        "line": 213,
         "column": 7
       }
     },
@@ -749,18 +749,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/cloud-compute/application/awsEc2Compute.ts",
-        "line": 219,
+        "line": 217,
         "column": 1
       }
     },
     {
       "name": "configurationHash",
-      "description": null,
+      "description": "Preserve the persisted EC2 configuration fingerprint across the provider-ID rename.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/cloud-compute/application/awsEc2Compute.ts",
-        "line": 227,
+        "line": 226,
         "column": 7
       }
     },
@@ -771,7 +771,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/cloud-compute/application/awsEc2Compute.ts",
-        "line": 229,
+        "line": 231,
         "column": 1
       }
     },
@@ -782,7 +782,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/cloud-compute/application/awsEc2Compute.ts",
-        "line": 240,
+        "line": 242,
         "column": 1
       }
     },
@@ -793,7 +793,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/cloud-compute/application/awsEc2Compute.ts",
-        "line": 248,
+        "line": 250,
         "column": 1
       }
     },
@@ -804,7 +804,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/cloud-compute/application/awsEc2Compute.ts",
-        "line": 297,
+        "line": 299,
         "column": 7
       }
     },
@@ -948,6 +948,18 @@
       },
       {
         "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "createAsync",
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/infraAdapter.test.ts"
