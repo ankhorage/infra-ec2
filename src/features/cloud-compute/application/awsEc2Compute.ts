@@ -216,14 +216,18 @@ const identity = (context: InfraExecutionContext): AwsEc2Identity => ({
 });
 function resource(context: InfraExecutionContext) {
   return {
-    identity: { ...identity(context), adapter: 'aws-ec2' as const, resourceId: 'instance' },
+    identity: { ...identity(context), adapter: 'ec2' as const, resourceId: 'instance' },
     persistent: false,
     retention: 'delete-on-destroy' as const,
     dependsOn: [],
   };
 }
+/*** Preserve the persisted EC2 configuration fingerprint across the provider-ID rename. */
 const configurationHash = (selection: InfraComputeSelection<'ec2'>): string =>
-  createHash('sha256').update(JSON.stringify(selection)).digest('hex').slice(0, 32);
+  createHash('sha256')
+    .update(JSON.stringify({ ...selection, provider: 'aws-ec2' }))
+    .digest('hex')
+    .slice(0, 32);
 function validateTags(selection: InfraComputeSelection<'ec2'>): InfraResult<null> {
   const reserved = new Set(
     'ankhorage:project-id,ankhorage:environment,ankhorage:account-id,ankhorage:region,ankhorage:adapter,ankhorage:configuration-hash'.split(
