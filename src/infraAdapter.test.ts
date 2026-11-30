@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import type { InfraExecutionContext } from '@ankhorage/contracts/infra';
 import { expect, test } from 'bun:test';
 
@@ -9,7 +11,7 @@ const context = {
   desired: {
     deployment: {
       compute: {
-        provider: 'aws-ec2',
+        provider: 'ec2',
         region: 'eu-central-1',
         credentials: { source: 'control-plane', name: 'AWS_EC2' },
         instanceType: 't3.large',
@@ -64,7 +66,34 @@ const api: AwsEc2Api = {
 test('projects the canonical descriptor and creates an owned instance plan', async () => {
   const adapter = createInfraAdapter({ api });
   expect(adapter.descriptor).toEqual(infraAdapterDescriptor);
+  expect(adapter.descriptor).toMatchObject({ id: 'ec2', package: '@ankhorage/infra-ec2' });
   const plan = await adapter.planAsync(context, context.desired.deployment.compute);
   expect(plan.ok).toBe(true);
-  if (plan.ok) expect(plan.value[0]?.operation).toBe('create');
+  if (plan.ok) {
+    expect(plan.value[0]?.operation).toBe('create');
+    expect(plan.value[0]?.owner.adapter).toBe('ec2');
+  }
+});
+
+test('preserves the existing configuration fingerprint across the provider rename', async () => {
+  const expectedHash = createHash('sha256')
+    .update(JSON.stringify({ ...context.desired.deployment.compute, provider: 'aws-ec2' }))
+    .digest('hex')
+    .slice(0, 32);
+  const adapter = createInfraAdapter({
+    api: {
+      ...api,
+      createAsync: (input) => {
+        expect(input.configurationHash).toBe(expectedHash);
+        return Promise.resolve({
+          ok: true as const,
+          value: { id: 'i-1', state: 'pending' as const },
+          diagnostics: [],
+        });
+      },
+    },
+  });
+
+  const result = await adapter.ensureAsync(context, context.desired.deployment.compute);
+  expect(result.ok).toBe(true);
 });

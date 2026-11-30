@@ -15,7 +15,7 @@
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
-      "@ankhorage/infra-aws-ec2": ["src/index.ts"]
+      "@ankhorage/infra-ec2": ["src/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "examples/**/*.ts"],

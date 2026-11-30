@@ -1,5 +1,5 @@
 {
-  "name": "@ankhorage/infra-aws-ec2",
+  "name": "@ankhorage/infra-ec2",
   "version": "0.2.0",
   "description": "AWS EC2 compute adapter for provider-neutral Ankhorage infrastructure.",
   "keywords": [
@@ -17,11 +17,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ankhorage/infra-aws-ec2.git"
+    "url": "git+https://github.com/ankhorage/infra-ec2.git"
   },
-  "homepage": "https://github.com/ankhorage/infra-aws-ec2#readme",
+  "homepage": "https://github.com/ankhorage/infra-ec2#readme",
   "bugs": {
-    "url": "https://github.com/ankhorage/infra-aws-ec2/issues"
+    "url": "https://github.com/ankhorage/infra-ec2/issues"
   },
   "files": [
     "dist",
@@ -40,7 +40,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@ankhorage/contracts": "^26.19.0",
+    "@ankhorage/contracts": "^27.0.0",
     "@aws-sdk/client-ec2": "^3.1178.0",
     "@aws-sdk/client-sts": "^3.1178.0"
   },
@@ -67,5 +67,5 @@
     "changeset:status": "ankhorage-changeset status --since=origin/main",
     "version-packages": "ankhorage-changeset version"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }

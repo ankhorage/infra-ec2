@@ -25,7 +25,7 @@ export interface AwsEc2ExecutionContext {
 export interface AwsEc2Api {
   validateAsync(
     execution: AwsEc2ExecutionContext,
-    selection: InfraComputeSelection<'aws-ec2'>,
+    selection: InfraComputeSelection<'ec2'>,
     signal?: AbortSignal,
   ): Promise<InfraResult<null>>;
   inspectAsync(
@@ -58,7 +58,7 @@ export interface AwsEc2Identity {
 export interface AwsEc2CreateInput {
   readonly execution: AwsEc2ExecutionContext;
   readonly identity: AwsEc2Identity;
-  readonly selection: InfraComputeSelection<'aws-ec2'>;
+  readonly selection: InfraComputeSelection<'ec2'>;
   readonly configurationHash: string;
 }
 export interface AwsEc2AdapterOptions {
