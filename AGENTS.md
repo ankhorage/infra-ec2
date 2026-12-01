@@ -4,7 +4,7 @@
 
 ## Repository
 
-Package: `@ankhorage/infra-aws-ec2`
+Package: `@ankhorage/infra-ec2`
 
 Title: Ankhorage AWS EC2 Infrastructure
 

@@ -13,12 +13,8 @@
       "line": 64,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "AwsEc2Api"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AwsEc2Api"],
     "signatures": [],
     "members": [
       {
@@ -45,14 +41,8 @@
       "line": 25,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "AwsEc2CreateInput",
-      "AwsEc2Identity",
-      "AwsEc2Instance"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AwsEc2CreateInput", "AwsEc2Identity", "AwsEc2Instance"],
     "signatures": [],
     "members": [
       {
@@ -114,12 +104,8 @@
       "line": 58,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "AwsEc2Identity"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AwsEc2Identity"],
     "signatures": [],
     "members": [
       {
@@ -167,9 +153,7 @@
       "line": 54,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [
@@ -204,9 +188,7 @@
       "line": 7,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [
@@ -262,12 +244,8 @@
       "line": 27,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "AwsEc2Api"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AwsEc2Api"],
     "signatures": [
       {
         "label": "() => AwsEc2Api",
@@ -293,12 +271,8 @@
       "line": 16,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "AwsEc2AdapterOptions"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AwsEc2AdapterOptions"],
     "signatures": [
       {
         "label": "(options?: AwsEc2AdapterOptions) => InfraComputeAdapter<\"ec2\">",
@@ -331,9 +305,7 @@
       "line": 4,
       "column": 14
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
